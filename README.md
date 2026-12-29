@@ -1,32 +1,28 @@
-# React + TypeScript + Vite
+Mini-boutique React (boutique-react)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application e-commerce développée avec React et TypeScript permettant de parcourir un catalogue de produits, de filtrer par nom ou catégorie et de gérer un panier d'achat.
 
-Currently, two official plugins are available:
+Installation et démarrage
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+bash
+npm install
+npm run dev
+Use code with caution.
 
-## React Compiler
+Comparaison entre l'Atelier 1 (TypeScript pur) et l'Atelier 2 (React)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the Oxlint configuration
+1. Appels à afficherPanier() et afficherCatalogue()
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+• Dans l'atelier 1 : il fallait appeler manuellement afficherCatalogue() (au chargement, lors d'une saisie dans la recherche et au changement de catégorie) et afficherPanier() (au chargement, après chaque ajout et après chaque suppression), soit environ 6 appels manuels pour garder l'écran synchronisé.
+• Dans l'atelier 2 : 0 fois. Dès qu'un état (panier, recherche ou categorie) change via son setter (setPanier, setRecherche, setCategorie), React réaffiche automatiquement les composants concernés.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+2. Fichiers identiques entre les deux ateliers
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+• Fichiers identiques : types.ts, catalogue.ts, outils.ts et panier.ts (ainsi que la quasi-totalité de la feuille de style CSS).
+• Pourquoi : ces fichiers contiennent uniquement des structures de données, des constantes et des fonctions de calcul pures en TypeScript (sans aucune manipulation directe du DOM via document ou createElement). Grâce à cette séparation entre la logique métier et l'affichage, React les réutilise directement sans modification.
+
+3. Avantage ressenti et difficulté rencontrée avec React
+
+• Avantage : le découpage en composants réutilisables (Entete, BarreFiltres, Catalogue, CarteProduit, Panier) et la mise à jour automatique de l'interface dès qu'un état change, ce qui évite d'oublier de rafraîchir une zone de la page.
+• Difficulté : bien comprendre le flux des données et des actions entre composants parents et enfants (faire descendre les données par les props et faire remonter les événements via des fonctions comme onAjouter ou onRetirer), ainsi que le typage strict des props et des états (useState<LignePanier[]>).
